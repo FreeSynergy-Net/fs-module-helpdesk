@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-helpdesk-module"]
+members = ["crates/fs-helpdesk-rules"]
 
 [workspace.package]
 version = "0.0.1"

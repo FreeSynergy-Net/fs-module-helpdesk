@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.Helpdesk</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>Helpdesk</name>
+  <summary>FreeSynergy module helpdesk: help requests that a helper on duty takes from a desk (working version: only lightly tested, may change)</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-helpdesk</url>
+  <custom>
+    <value key="fs:provides">helpdesk@0.1.0</value>
+  </custom>
+  <releases>
+    <release version="0.0.1"/>
+  </releases>
+</component>

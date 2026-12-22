@@ -1,4 +1,4 @@
-# Words of the helpdesk module (Unicode MessageFormat 2). One entry per label of the HelpRequest sheet (commands.toml) and per word of catalog/commands.json.
+# Words of the helpdesk module (Unicode MessageFormat 2). One entry per label of the HelpRequest sheet (sheet/commands.toml).
 # Source of truth; `fs-release pack-texts` packs it. German file: card (Haiku translation).
 helpdesk.absent.assign = Help is taken by a helper, never handed out
 helpdesk.absent.clone = A request is one person's question; a copy would be a second request in their name
