@@ -1,0 +1,316 @@
+{
+  "commands": [
+    {
+      "access": "write",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "capability": "help-request.pass-on",
+      "help": {
+        "text": "helpdesk.help.pass-on",
+        "topic": "help-request-pass-on"
+      },
+      "label": "helpdesk.cmd.pass-on",
+      "object": "HelpRequest",
+      "params": [
+        {
+          "hint": "helpdesk.hint.id",
+          "label": "helpdesk.param.id",
+          "order": 1,
+          "path": "id",
+          "required": true,
+          "type": "reference"
+        }
+      ]
+    }
+  ],
+  "contract": "helpdesk",
+  "contract_version": "0.1.0",
+  "form_source_level": 2,
+  "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
+  "kinds": [
+    {
+      "absent": [
+        {
+          "function": "assign",
+          "reason": "helpdesk.absent.assign"
+        },
+        {
+          "function": "unassign",
+          "reason": "helpdesk.absent.assign"
+        },
+        {
+          "function": "respond",
+          "reason": "helpdesk.absent.assign"
+        },
+        {
+          "function": "clone",
+          "reason": "helpdesk.absent.clone"
+        }
+      ],
+      "extends": [
+        "Task"
+      ],
+      "fields": [
+        {
+          "basic": "text",
+          "label": "task.title",
+          "name": "title",
+          "required": true
+        },
+        {
+          "basic": "multilineText",
+          "label": "task.description",
+          "name": "description"
+        },
+        {
+          "basic": "choice",
+          "choices": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ],
+          "label": "task.priority",
+          "name": "priority"
+        },
+        {
+          "basic": "dateTime",
+          "label": "task.start",
+          "name": "start"
+        },
+        {
+          "basic": "dateTime",
+          "label": "task.due",
+          "name": "due"
+        },
+        {
+          "basic": "duration",
+          "label": "task.estimated-duration",
+          "name": "estimatedDuration"
+        },
+        {
+          "basic": "measure",
+          "dimension": "capacity",
+          "label": "task.budget",
+          "name": "budget"
+        },
+        {
+          "basic": "reference",
+          "label": "task.capacity",
+          "name": "capacity",
+          "target": "Profile"
+        },
+        {
+          "basic": "reference",
+          "label": "task.assignee",
+          "multiple": true,
+          "name": "assignee",
+          "read_only": true,
+          "target": "Actor"
+        },
+        {
+          "basic": "reference",
+          "label": "task.parent",
+          "name": "parent",
+          "target": "Task"
+        },
+        {
+          "basic": "reference",
+          "label": "task.dependencies",
+          "multiple": true,
+          "name": "dependencies",
+          "read_only": true,
+          "target": "TaskDependency"
+        },
+        {
+          "basic": "reference",
+          "label": "task.steps",
+          "multiple": true,
+          "name": "steps",
+          "read_only": true,
+          "target": "TaskStep"
+        },
+        {
+          "basic": "reference",
+          "label": "task.run",
+          "name": "run",
+          "read_only": true,
+          "target": "Run"
+        },
+        {
+          "basic": "choice",
+          "choices": [
+            "needs-action",
+            "in-process",
+            "completed",
+            "cancelled"
+          ],
+          "label": "task.progress",
+          "name": "progress",
+          "read_only": true
+        },
+        {
+          "basic": "whole",
+          "label": "task.percent",
+          "name": "percent",
+          "read_only": true
+        },
+        {
+          "basic": "reference",
+          "label": "task.outcome",
+          "name": "outcome",
+          "read_only": true,
+          "target": "TaskOutcome"
+        },
+        {
+          "basic": "text",
+          "label": "task.labels",
+          "multiple": true,
+          "name": "labels"
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.asker",
+          "name": "asker",
+          "read_only": true,
+          "required": true,
+          "target": "Person"
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.conversation",
+          "name": "conversation",
+          "read_only": true,
+          "required": true,
+          "target": "Conversation"
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.origin",
+          "name": "origin",
+          "read_only": true,
+          "target": "ConnectionEntry"
+        },
+        {
+          "basic": "text",
+          "label": "helpdesk.origin-ref",
+          "name": "originRef",
+          "read_only": true
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.desk",
+          "name": "desk",
+          "read_only": true,
+          "required": true,
+          "target": "Group"
+        },
+        {
+          "basic": "text",
+          "label": "helpdesk.topic",
+          "name": "topic"
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.context",
+          "name": "context",
+          "read_only": true,
+          "target": "HelpContext"
+        }
+      ],
+      "kind": "help-requests",
+      "label": "helpdesk.help-request",
+      "names": "title",
+      "object": "HelpRequest",
+      "owned": [
+        "context"
+      ],
+      "sets": [
+        {
+          "set": "records",
+          "version": 1
+        },
+        {
+          "set": "records.trash",
+          "version": 1
+        },
+        {
+          "set": "records.versions",
+          "version": 1
+        }
+      ],
+      "standard": "helpdesk"
+    },
+    {
+      "extends": [],
+      "fields": [
+        {
+          "basic": "text",
+          "label": "helpdesk.context.program",
+          "name": "program",
+          "read_only": true
+        },
+        {
+          "basic": "text",
+          "label": "helpdesk.context.version",
+          "name": "version",
+          "read_only": true
+        },
+        {
+          "basic": "text",
+          "label": "helpdesk.context.view",
+          "name": "view",
+          "read_only": true
+        },
+        {
+          "basic": "multilineText",
+          "label": "helpdesk.context.error",
+          "name": "error",
+          "read_only": true
+        },
+        {
+          "basic": "reference",
+          "label": "helpdesk.context.picture",
+          "name": "picture",
+          "read_only": true,
+          "target": "ImageObject"
+        }
+      ],
+      "kind": "help-contexts",
+      "label": "helpdesk.context",
+      "names": "program",
+      "object": "HelpContext",
+      "sets": [],
+      "standard": "helpdesk"
+    }
+  ],
+  "module": "helpdesk",
+  "provides": [
+    "helpdesk"
+  ],
+  "requires": [
+    {
+      "at_least": "0.1.0",
+      "module": "task",
+      "required": true
+    },
+    {
+      "at_least": "0.1.0",
+      "module": "message",
+      "required": true
+    },
+    {
+      "at_least": "0.1.0",
+      "module": "group",
+      "required": true
+    },
+    {
+      "at_least": "0.6.3",
+      "module": "person",
+      "required": true
+    }
+  ],
+  "scope": "own-contract",
+  "version": "0.0.1"
+}

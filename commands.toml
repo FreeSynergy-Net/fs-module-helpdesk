@@ -1,0 +1,75 @@
+# Source of the helpdesk module's catalog (`fs-blueprint commands`): the kind HelpRequest as DATA (a kind of Task) and its one native.
+# Design: ideas/CUT-helpdesk.md (section 11 JOINT binding), plan ideas/NOTE-helpdesk-sheet-plan.md (Advisor3 YES 23.12.). LOCAL DRAFT, not pushed;
+# it does not land before Task and Conversation are released and resolve as targets (kit row: an unknown target fails the start).
+# FACETS: HelpRequest extends Task (the facets of Task come with it at F3: Writable, Trashable, Versioned, Archivable, Searchable, Observable, Linkable,
+# Exchangeable). NOT Cloneable (a request is one person's question), NOT Mergeable (duplicates are LINKED, "same as").
+# `assign`, `unassign` and `respond` are absent: help is taken, not handed out (user 02.12., question 80). `release` and `claim` stay; the claim
+# rule is "the claimant holds the desk's member role AND the group status `on-duty`" (the status words are fs-module-group's: member.status.set/clear,
+# Advisor3; the helpdesk only NAMES `on-duty`); the rule needs the sheet rule language "role R in the group named by field F" (card).
+# `asker` is never a free param: in help.ask it is the door-stamped initiator, in intake the profile the connection run resolved (Advisor3 M1);
+# `context` is written only in the create of the asker's own help.ask and is read_only after (M2). Export never carries the conversation or the context.
+# `desk` changes ONLY through the native help-request.pass-on to the settings' `next_desk` (Must 2). No per-person measure anywhere (floor).
+module = "helpdesk"
+contract = "helpdesk"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["helpdesk"]
+requires = [{ "module" = "task", "required" = true, "at_least" = "0.1.0" }, { "module" = "message", "required" = true, "at_least" = "0.1.0" }, { "module" = "group", "required" = true, "at_least" = "0.1.0" }, { "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+
+[[kinds]]
+kind = "help-requests"
+object = "HelpRequest"
+names = "title"
+label = "helpdesk.help-request"
+extends = ["Task"]
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+absent = [
+  { function = "assign", reason = "helpdesk.absent.assign" },
+  { function = "unassign", reason = "helpdesk.absent.assign" },
+  { function = "respond", reason = "helpdesk.absent.assign" },
+  { function = "clone", reason = "helpdesk.absent.clone" },
+]
+field = [
+  { name = "asker", basic = "reference", target = "Person", required = true, read_only = true, label = "helpdesk.asker" },
+  { name = "conversation", basic = "reference", target = "Conversation", required = true, read_only = true, label = "helpdesk.conversation" },
+  { name = "origin", basic = "reference", target = "ConnectionEntry", read_only = true, label = "helpdesk.origin" },
+  { name = "originRef", basic = "text", read_only = true, label = "helpdesk.origin-ref" },
+  { name = "desk", basic = "reference", target = "Group", required = true, read_only = true, label = "helpdesk.desk" },
+  { name = "topic", basic = "text", label = "helpdesk.topic" },
+  { name = "context", basic = "reference", target = "HelpContext", owned = true, read_only = true, label = "helpdesk.context" },
+]
+
+[[kinds]]
+kind = "help-contexts"
+object = "HelpContext"
+names = "program"
+label = "helpdesk.context"
+sets = []
+# the context package of ONE request: taken in OUR program, of its OWN window, redacted by field kind, shown and editable, sent only by the asker's own Send
+# (human_only); written only in the create of the asker's own help.ask, read_only after (Advisor3 M2: a helper can never write it). No write words of its own.
+field = [
+  { name = "program", basic = "text", read_only = true, label = "helpdesk.context.program" },
+  { name = "version", basic = "text", read_only = true, label = "helpdesk.context.version" },
+  { name = "view", basic = "text", read_only = true, label = "helpdesk.context.view" },
+  { name = "error", basic = "multilineText", read_only = true, label = "helpdesk.context.error" },
+  { name = "picture", basic = "reference", target = "ImageObject", read_only = true, label = "helpdesk.context.picture" },
+]
+
+[[commands]]
+capability = "help-request.pass-on"
+object = "HelpRequest"
+activity = "Update"
+access = "write"
+call = "FormSource.invoke"
+label = "helpdesk.cmd.pass-on"
+help = { "topic" = "help-request-pass-on", "text" = "helpdesk.help.pass-on" }
+# sets `desk` to the settings' `next_desk` (the escalation step, data per desk), releases the request and tells the asker and both desks; never a free `update` of `desk`.
+
+[[commands.params]]
+path = "id"
+type = "reference"
+required = true
+order = 1
+label = "helpdesk.param.id"
+hint = "helpdesk.hint.id"

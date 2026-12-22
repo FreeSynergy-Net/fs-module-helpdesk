@@ -1,0 +1,21 @@
+# Words of the helpdesk module (Unicode MessageFormat 2). One entry per label of the HelpRequest sheet (commands.toml) and per word of catalog/commands.json.
+# Source of truth; `fs-release pack-texts` packs it. German file: card (Haiku translation).
+helpdesk.absent.assign = Help is taken by a helper, never handed out
+helpdesk.absent.clone = A request is one person's question; a copy would be a second request in their name
+helpdesk.asker = Asker
+helpdesk.cmd.pass-on = Pass on
+helpdesk.context = Context
+helpdesk.context.error = Error text
+helpdesk.context.picture = Picture
+helpdesk.context.program = Program
+helpdesk.context.version = Version
+helpdesk.context.view = View
+helpdesk.conversation = Conversation
+helpdesk.desk = Desk
+helpdesk.help-request = Help request
+helpdesk.help.pass-on = Passes the request to the next desk of this desk's settings. The asker and both desks are told.
+helpdesk.hint.id = The id of the help request
+helpdesk.origin = Came from
+helpdesk.origin-ref = Foreign id
+helpdesk.param.id = Request
+helpdesk.topic = Topic
