@@ -1,6 +1,6 @@
 # Source of the helpdesk module (the object host reads this sheet at start; nothing generated is committed): the kind HelpRequest as DATA (a kind of Task) and its natives.
-# Design: ideas/CUT-helpdesk.md (section 11 JOINT binding), plan ideas/NOTE-helpdesk-sheet-plan.md (Advisor3 YES 23.12.). LOCAL DRAFT, not pushed;
-# it does not land before Task and Conversation are released and resolve as targets (kit row: an unknown target fails the start).
+# Design: ideas/CUT-helpdesk.md (section 11 JOINT binding), plan ideas/NOTE-helpdesk-sheet-plan.md (Advisor3 YES 23.12.). DRAFT on main:
+# it does not start and gets no tag before Task and Conversation are released and resolve as targets (kit row: an unknown target fails the start).
 # FACETS: HelpRequest extends Task (the facets of Task come with it at F3: Writable, Trashable, Versioned, Archivable, Searchable, Observable, Linkable,
 # Exchangeable). NOT Cloneable (a request is one person's question), NOT Mergeable (duplicates are LINKED, "same as").
 # `assign`, `unassign` and `respond` are absent: help is taken, not handed out (user 02.12., question 80). `release` and `claim` stay; the claim

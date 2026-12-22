@@ -13,3 +13,7 @@ What is left to complete THIS repo (English; public). Cut: ideas/CUT-helpdesk.md
 - [ ] 23.12. German texts (Haiku translation); the workflows' texts as text objects
 - [ ] 23.12. Platforms (CLAUDE.md section 4): no OS call in the core crate; keep wasm32-unknown-unknown and wasm32-wasip2 in sight
 - [ ] 23.12. GATE: a host with owned parts. Host 0.3.0 has no `owned` support (a later release, no date, C5); `HelpRequest.context` is an owned part, so the sheet must not be served, and `help-request.open` cannot write the context, before such a host exists (Advisor3; the content row stays YES)
+- [ ] 22.12. TAG GATE T1 (Advisor3): the natives `help-request.open` and `help-request.pass-on` are handled by a service or removed from the sheet; the host refuses a start with a declared word that no handler answers.
+- [ ] 22.12. TAG GATE T2 (Advisor3): `sees` (desk members and the asker; queue counts too) and an explicit `ai_access` on every kind of the sheet.
+- [ ] 22.12. TAG GATE T3 (Advisor3): HD-7, the security look, before the first tag.
+- [ ] 22.12. Card (Advisor3): `fs-helpdesk-rules` implements nothing; its first decision object (the on-duty claim rule) arrives, or the crate goes, before the first tag.
