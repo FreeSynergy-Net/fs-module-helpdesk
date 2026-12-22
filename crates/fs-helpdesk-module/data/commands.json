@@ -5,6 +5,7 @@
       "activity": "Update",
       "call": "FormSource.invoke",
       "capability": "help-request.pass-on",
+      "expect": "required",
       "help": {
         "text": "helpdesk.help.pass-on",
         "topic": "help-request-pass-on"
@@ -18,6 +19,86 @@
           "order": 1,
           "path": "id",
           "required": true,
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "access": "write",
+      "activity": "Create",
+      "call": "FormSource.invoke",
+      "capability": "help-request.open",
+      "help": {
+        "text": "helpdesk.help.open",
+        "topic": "help-request-open"
+      },
+      "human_only": true,
+      "label": "helpdesk.cmd.open",
+      "object": "HelpRequest",
+      "params": [
+        {
+          "hint": "helpdesk.hint.title",
+          "label": "helpdesk.param.title",
+          "order": 1,
+          "path": "title",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "hint": "helpdesk.hint.description",
+          "label": "helpdesk.param.description",
+          "order": 2,
+          "path": "description",
+          "type": "multiline"
+        },
+        {
+          "hint": "helpdesk.hint.desk",
+          "label": "helpdesk.param.desk",
+          "order": 3,
+          "path": "desk",
+          "required": true,
+          "type": "reference"
+        },
+        {
+          "hint": "helpdesk.hint.topic",
+          "label": "helpdesk.param.topic",
+          "order": 4,
+          "path": "topic",
+          "type": "text"
+        },
+        {
+          "hint": "helpdesk.hint.context",
+          "label": "helpdesk.context.program",
+          "order": 5,
+          "path": "context.program",
+          "type": "text"
+        },
+        {
+          "hint": "helpdesk.hint.context",
+          "label": "helpdesk.context.version",
+          "order": 6,
+          "path": "context.version",
+          "type": "text"
+        },
+        {
+          "hint": "helpdesk.hint.context",
+          "label": "helpdesk.context.view",
+          "order": 7,
+          "path": "context.view",
+          "type": "text"
+        },
+        {
+          "hint": "helpdesk.hint.context",
+          "label": "helpdesk.context.error",
+          "order": 8,
+          "path": "context.error",
+          "type": "multiline"
+        },
+        {
+          "hint": "helpdesk.hint.context",
+          "label": "helpdesk.context.picture",
+          "order": 9,
+          "path": "context.picture",
           "type": "reference"
         }
       ]
@@ -45,6 +126,10 @@
         {
           "function": "clone",
           "reason": "helpdesk.absent.clone"
+        },
+        {
+          "function": "create",
+          "reason": "helpdesk.absent.create"
         }
       ],
       "extends": [

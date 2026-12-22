@@ -48,7 +48,11 @@ fn a_help_request_is_a_kind_of_task_and_help_is_taken_not_handed_out() {
         .iter()
         .map(|a| a["function"].as_str().unwrap())
         .collect();
-    assert_eq!(absent, ["assign", "unassign", "respond", "clone"]);
+    assert_eq!(
+        absent,
+        ["assign", "unassign", "respond", "clone", "create"],
+        "no generic create: asker and context would be forgeable"
+    );
 }
 
 #[test]
@@ -78,7 +82,34 @@ fn the_context_part_has_no_write_words_and_every_field_of_it_is_read_only() {
 }
 
 #[test]
-fn the_desk_changes_only_through_pass_on() {
+fn a_request_is_opened_only_by_the_human_only_open_word_and_passing_on_needs_the_revision() {
+    let c = catalog();
+    let find = |cap: &str| {
+        c["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|x| x["capability"] == cap)
+            .unwrap_or_else(|| panic!("{cap}"))
+            .clone()
+    };
+    let open = find("help-request.open");
+    assert_eq!(open["human_only"], true);
+    let params: Vec<&str> = open["params"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["path"].as_str().unwrap())
+        .collect();
+    assert!(
+        !params.contains(&"asker"),
+        "the asker is the door-stamped initiator, never a param"
+    );
+    assert_eq!(find("help-request.pass-on")["expect"], "required");
+}
+
+#[test]
+fn only_the_two_natives_write_what_the_sheet_keeps_read_only() {
     let c = catalog();
     let caps: Vec<&str> = c["commands"]
         .as_array()
@@ -86,7 +117,7 @@ fn the_desk_changes_only_through_pass_on() {
         .iter()
         .map(|x| x["capability"].as_str().unwrap())
         .collect();
-    assert_eq!(caps, ["help-request.pass-on"]);
+    assert_eq!(caps, ["help-request.pass-on", "help-request.open"]);
 }
 
 #[test]

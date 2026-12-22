@@ -29,6 +29,7 @@ absent = [
   { function = "unassign", reason = "helpdesk.absent.assign" },
   { function = "respond", reason = "helpdesk.absent.assign" },
   { function = "clone", reason = "helpdesk.absent.clone" },
+  { function = "create", reason = "helpdesk.absent.create" },
 ]
 field = [
   { name = "asker", basic = "reference", target = "Person", required = true, read_only = true, label = "helpdesk.asker" },
@@ -62,9 +63,10 @@ object = "HelpRequest"
 activity = "Update"
 access = "write"
 call = "FormSource.invoke"
+expect = "required"
 label = "helpdesk.cmd.pass-on"
 help = { "topic" = "help-request-pass-on", "text" = "helpdesk.help.pass-on" }
-# sets `desk` to the settings' `next_desk` (the escalation step, data per desk), releases the request and tells the asker and both desks; never a free `update` of `desk`.
+# `expect = required`: two helpers passing at once do not both win (Advisor3 M2). Sets `desk` to the settings' `next_desk` (the escalation step, data per desk), releases the request and tells the asker and both desks; never a free `update` of `desk`.
 
 [[commands.params]]
 path = "id"
@@ -73,3 +75,81 @@ required = true
 order = 1
 label = "helpdesk.param.id"
 hint = "helpdesk.hint.id"
+
+[[commands]]
+capability = "help-request.open"
+object = "HelpRequest"
+activity = "Create"
+access = "write"
+call = "FormSource.invoke"
+human_only = true
+label = "helpdesk.cmd.open"
+help = { "topic" = "help-request-open", "text" = "helpdesk.help.open" }
+# The ONE create of a help request (the create of `help.ask`; the host's generic `create` is ABSENT, Advisor3 M1): `asker` = the door-stamped initiator (never a param),
+# the conversation is made with asker + desk, the `context` part is written only here from the asker's own Send (human_only: never an AI or a run). Intake gets its own native later
+# (asker = the profile the connection run resolved).
+
+[[commands.params]]
+path = "title"
+type = "text"
+required = true
+order = 1
+label = "helpdesk.param.title"
+hint = "helpdesk.hint.title"
+
+[[commands.params]]
+path = "description"
+type = "multiline"
+order = 2
+label = "helpdesk.param.description"
+hint = "helpdesk.hint.description"
+
+[[commands.params]]
+path = "desk"
+type = "reference"
+required = true
+order = 3
+label = "helpdesk.param.desk"
+hint = "helpdesk.hint.desk"
+
+[[commands.params]]
+path = "topic"
+type = "text"
+order = 4
+label = "helpdesk.param.topic"
+hint = "helpdesk.hint.topic"
+
+[[commands.params]]
+path = "context.program"
+type = "text"
+order = 5
+label = "helpdesk.context.program"
+hint = "helpdesk.hint.context"
+
+[[commands.params]]
+path = "context.version"
+type = "text"
+order = 6
+label = "helpdesk.context.version"
+hint = "helpdesk.hint.context"
+
+[[commands.params]]
+path = "context.view"
+type = "text"
+order = 7
+label = "helpdesk.context.view"
+hint = "helpdesk.hint.context"
+
+[[commands.params]]
+path = "context.error"
+type = "multiline"
+order = 8
+label = "helpdesk.context.error"
+hint = "helpdesk.hint.context"
+
+[[commands.params]]
+path = "context.picture"
+type = "reference"
+order = 9
+label = "helpdesk.context.picture"
+hint = "helpdesk.hint.context"
