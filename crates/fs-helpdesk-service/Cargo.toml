@@ -1,5 +1,5 @@
 [package]
-name = "fs-helpdesk-rules"
+name = "fs-helpdesk-service"
 description = "The rules of the helpdesk module that need code (decision objects); today only the tests that read the sheet"
 version.workspace = true
 edition.workspace = true

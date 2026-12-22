@@ -16,4 +16,4 @@ What is left to complete THIS repo (English; public). Cut: ideas/CUT-helpdesk.md
 - [ ] 22.12. TAG GATE T1 (Advisor3): the natives `help-request.open` and `help-request.pass-on` are handled by a service or removed from the sheet; the host refuses a start with a declared word that no handler answers.
 - [ ] 22.12. TAG GATE T2 (Advisor3): `sees` (desk members and the asker; queue counts too) and an explicit `ai_access` on every kind of the sheet.
 - [ ] 22.12. TAG GATE T3 (Advisor3): HD-7, the security look, before the first tag.
-- [ ] 22.12. Card (Advisor3): `fs-helpdesk-rules` implements nothing; its first decision object (the on-duty claim rule) arrives, or the crate goes, before the first tag.
+- [ ] 22.12. TAG GATE (Advisor3 + Advisor4): the natives crate `fs-helpdesk-service` (born with its final name) implements `help-request.open` and `help-request.pass-on` as host handlers, with the on-duty claim rule as its first decision object, before the first tag; until then it only holds the tests that read the sheet.
