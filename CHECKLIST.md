@@ -12,3 +12,4 @@ What is left to complete THIS repo (English; public). Cut: ideas/CUT-helpdesk.md
 - [ ] 23.12. HD-7 security look before the first release (sees, context floor, AI floor: AI seats never claim in V1, an AI may draft, a person sends, labelled); full test before V1
 - [ ] 23.12. German texts (Haiku translation); the workflows' texts as text objects
 - [ ] 23.12. Platforms (CLAUDE.md section 4): no OS call in the core crate; keep wasm32-unknown-unknown and wasm32-wasip2 in sight
+- [ ] 23.12. GATE: a host with owned parts. Host 0.3.0 has no `owned` support (a later release, no date, C5); `HelpRequest.context` is an owned part, so the sheet must not be served, and `help-request.open` cannot write the context, before such a host exists (Advisor3; the content row stays YES)
